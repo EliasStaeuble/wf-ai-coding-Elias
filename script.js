@@ -9,5 +9,6 @@ const ausgabe = document.getElementById("ausgabe");
 
 // Wenn der Knopf geklickt wird: Zustand ändern und neu anzeigen
 knopf.addEventListener("click", function () {
+    klicks = klicks + 1;
   ausgabe.textContent = "Sie haben " + klicks + " Mal geklickt.";
 });
