@@ -6,29 +6,39 @@
 
 ## Idee
 *Was macht die App – in einem Satz?*
-
+Die App soll dem Nutzer helfen, seinen AHushalt zu bewältigen und eine Übersicht über erldegite Aufgaben bieten.
 ## Für wen
 *Wer nutzt die App? In welcher Situation?*
-
+Jeden, der im Haushalt tätig ist.
 ## User Stories
 *Format: Als … möchte ich …, damit …*
 
-- Als *…* möchte ich *…*, damit *…*.
-- Als *…* möchte ich *…*, damit *…*.
-- Als *…* möchte ich *…*, damit *…*.
+- Als Benutzer möchte ich das Ausräumen des Geschirrspülers verfolgen, damit ich weiss, ob ich ihn schon länger nicht mehr gestartet habe.
+- Als Benutzer möchte ich wissen, wann ich zuletzt Wäsche gewaschen habe, damit ich abschätzen kann, wie viele saubere T-Shirts ich habe.
+- Als Benutzer möchte ich verfolgen, wann mein Tumbler zuletzt meine Sportsocken getrocknet hat, damit ich meine Sporttasche wieder packen kann.
 
 ## Datenmodell
-*Welche Dinge (Objekte) gibt es, und welche Eigenschaften mit welchem Typ haben sie?*
-
-```
-// Objekt: … · Zweck: …
-{
-  eigenschaft: "Text",
-  anzahl: 0,
-  erledigt: false
-}
-```
-
+// Objekt: Aufgabentracker · Zweck: Zeiten und Aufgaben tracken
+[
+    {
+        name: "Geschirrspüler",
+        zuletztGestartet: "15.10.2026",
+        zuletztAusgeraeumt: "16.10.2026",
+        sauber: true
+    },
+    {
+        name: "Waschmaschine",
+        zuletztGestartet: "17.10.2026",
+        zuletztAusgeraeumt: "17.10.2026",
+        sauber: true
+    },
+    {
+        name: "Tumbler",
+        zuletztGestartet: "18.10.2026",
+        zuletztAusgeraeumt: "17.10.2026",
+        sauber: false
+    }
+]
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |

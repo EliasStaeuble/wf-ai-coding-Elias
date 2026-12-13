@@ -21,11 +21,12 @@ Korrektur: Was habe ich geprüft, geändert, verworfen?
 
 ---
 
-## Einträge
+### #… · Tag 3
+Ziel:       Datenmodell prüfen
+Modus:      Ask
+Prompt:     Prüfe das Datenmodell in SPEC.md gegen meine
+            User Stories. Was fehlt, was ist überflüssig?
+            Begründe kurz. Ändere keine Datei.
+Ergebnis:   einige unklare Definitionen, unnötige Angaben
+Korrektur:  noch keine
 
-### #1 · Tag 1
-Ziel:      
-Modus:     
-Prompt:    
-Ergebnis:  
-Korrektur: 
