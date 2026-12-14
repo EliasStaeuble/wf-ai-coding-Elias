@@ -78,3 +78,23 @@ Anforderungen:
 Nenne die geplanten Änderungen und Funktionen. Ändere noch keine Dateien.
 Ergebnis:  Die drei Haushaltsaufgaben werden dynamisch mit Start- und Ausräumdatum dargestellt. Fehlende Aufgaben werden automatisch ergänzt.
 Korrektur: Den Plan vor der Umsetzung präzisiert, damit keine bestehenden Daten überschrieben, keine Datumswerte erfunden und keine Aufgaben doppelt angezeigt werden.
+
+### #5 · Tag 3
+Ziel:       Start- und Ausräumtermine aller Haushaltsaufgaben per Knopfdruck erfassen.
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane die folgende Erweiterung meines Aufgabentrackers, ohne sie bereits umzusetzen:
+
+- Jede Haushaltsaufgabe erhält zwei eigene Buttons: «Gestartet» und «Ausgeräumt».
+- Beim Klick auf «Gestartet» wird zuletztGestartet auf das heutige Datum gesetzt.
+- Beim Klick auf «Ausgeräumt» wird zuletztAusgeraeumt auf das heutige Datum gesetzt.
+- Es wird ausschliesslich die zugehörige Haushaltsaufgabe aktualisiert.
+- Alle Änderungen werden dauerhaft in localStorage gespeichert.
+- Die Übersicht wird nach jedem Klick aktualisiert.
+- Der bisherige separate Button «Wäsche gewaschen» wird entfernt.
+- Verwende gemeinsame Funktionen für alle Haushaltsaufgaben.
+- Bestehende Daten dürfen nicht verloren gehen.
+- Halte dich an SPEC.md und AGENTS.md.
+- Ändere nur index.html, script.js und style.css.
+Nenne die geplanten Änderungen, Funktionen und mögliche Fehlerquellen. Ändere noch keine Dateien.
+Ergebnis: Alle drei Haushaltsaufgaben besitzen eigene Buttons. Die gemeinsame Funktion aktualisiert das jeweilige Datum und erneuert die Übersicht.
+Korrektur: Den Plan präzisiert, damit nur das ausgewählte Datumsfeld geändert wird, keine doppelten Einträge entstehen und die Eigenschaft sauber unverändert bleibt.

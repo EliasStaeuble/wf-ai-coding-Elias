@@ -2,7 +2,6 @@
 let aufgaben = ladeAufgaben();
 
 const aufgabenListe = document.getElementById("aufgaben-liste");
-const knopfWaescheGewaschen = document.getElementById("waesche-gewaschen");
 
 // Daten aus dem Browser-Speicher laden.
 function ladeAufgaben() {
@@ -55,6 +54,33 @@ function zeigeDatum(datum) {
   return "Noch nicht erfasst";
 }
 
+// Das heutige Datum im benötigten Format liefern.
+function heutigesDatum() {
+  const heute = new Date();
+  const tag = String(heute.getDate()).padStart(2, "0");
+  const monat = String(heute.getMonth() + 1).padStart(2, "0");
+  return tag + "." + monat + "." + heute.getFullYear();
+}
+
+// Nur ein Datum einer bestimmten Haushaltsaufgabe aktualisieren.
+function aktualisiereTermin(name, feld) {
+  if (feld !== "zuletztGestartet" && feld !== "zuletztAusgeraeumt") {
+    return;
+  }
+
+  const aufgabe = aufgaben.find(function (eintrag) {
+    return eintrag.name === name;
+  });
+
+  if (!aufgabe) {
+    return;
+  }
+
+  aufgabe[feld] = heutigesDatum();
+  localStorage.setItem("aufgaben", JSON.stringify(aufgaben));
+  zeigeAlleAufgaben();
+}
+
 // Alle Haushaltsaufgaben in einer Übersicht anzeigen.
 function zeigeAlleAufgaben() {
   aufgabenListe.textContent = "";
@@ -86,44 +112,30 @@ function zeigeAlleAufgaben() {
     letztesAusraeumen.textContent =
       "Zuletzt ausgeräumt: " + zeigeDatum(aufgabe.zuletztAusgeraeumt);
 
+    const buttonBereich = document.createElement("div");
+    buttonBereich.className = "aufgaben-buttons";
+
+    const gestartetButton = document.createElement("button");
+    gestartetButton.textContent = "Gestartet";
+    gestartetButton.addEventListener("click", function () {
+      aktualisiereTermin(aufgabe.name, "zuletztGestartet");
+    });
+
+    const ausgeraeumtButton = document.createElement("button");
+    ausgeraeumtButton.textContent = "Ausgeräumt";
+    ausgeraeumtButton.addEventListener("click", function () {
+      aktualisiereTermin(aufgabe.name, "zuletztAusgeraeumt");
+    });
+
     aufgabenBereich.appendChild(ueberschrift);
     aufgabenBereich.appendChild(letzterStart);
     aufgabenBereich.appendChild(letztesAusraeumen);
+    buttonBereich.appendChild(gestartetButton);
+    buttonBereich.appendChild(ausgeraeumtButton);
+    aufgabenBereich.appendChild(buttonBereich);
     aufgabenListe.appendChild(aufgabenBereich);
   }
 }
 
-// Bestehende Einzelanzeige der Waschmaschine beibehalten.
-function zeigeLetztenWaschtermin() {
-  zeigeAlleAufgaben();
-}
-
-// Das heutige Datum für die Waschmaschine speichern.
-function markiereWaescheAlsGewaschen() {
-  const heute = new Date();
-  const tag = String(heute.getDate()).padStart(2, "0");
-  const monat = String(heute.getMonth() + 1).padStart(2, "0");
-  const datumHeute = tag + "." + monat + "." + heute.getFullYear();
-
-  const waschmaschine = aufgaben.find(function (aufgabe) {
-    return aufgabe.name === "Waschmaschine";
-  });
-
-  if (waschmaschine) {
-    waschmaschine.zuletztGestartet = datumHeute;
-  } else {
-    aufgaben.push({
-      name: "Waschmaschine",
-      zuletztGestartet: datumHeute,
-      zuletztAusgeraeumt: "",
-      sauber: false
-    });
-  }
-
-  localStorage.setItem("aufgaben", JSON.stringify(aufgaben));
-  zeigeLetztenWaschtermin();
-}
-
-knopfWaescheGewaschen.addEventListener("click", markiereWaescheAlsGewaschen);
 ergaenzeFehlendeAufgaben();
 zeigeAlleAufgaben();

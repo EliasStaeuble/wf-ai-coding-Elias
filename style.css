@@ -50,6 +50,12 @@ h1 {
   margin-bottom: 0;
 }
 
+.aufgaben-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 button {
   font-size: 1rem;
   padding: 8px 16px;
