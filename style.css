@@ -18,10 +18,36 @@ h1 {
   margin-top: 0;
 }
 
-.waschmaschine {
+.aufgaben-uebersicht {
+  margin-top: 24px;
+}
+
+.aufgaben-uebersicht h2 {
+  margin-bottom: 16px;
+}
+
+#aufgaben-liste {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aufgabe {
   padding: 16px;
   border: 1px solid #dddddd;
   border-radius: 4px;
+}
+
+.aufgabe h3 {
+  margin-top: 0;
+}
+
+.aufgabe p {
+  margin-bottom: 8px;
+}
+
+.aufgabe p:last-child {
+  margin-bottom: 0;
 }
 
 button {

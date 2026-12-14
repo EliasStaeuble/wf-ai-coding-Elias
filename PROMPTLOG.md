@@ -57,4 +57,24 @@ Ergebnis:  Erste Funktion programmiert
             Nach dem Neuladen der Seite sollte das gespeicherte Datum weiterhin sichtbar sein.
 Korrektur: Erfundenes Startdatum aus dem ursprünglichen Plan gestrichen, damit keine falschen Waschtermine angezeigt werden. Stattdessen erscheint «Noch nicht erfasst».
 
+### #4 · Tag 3
+Ziel:      Übersicht aller Haushaltsaufgaben erstellen.
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane die folgende User Story, ohne sie bereits umzusetzen:
 
+Als Benutzer möchte ich alle Haushaltsaufgaben in einer Übersicht sehen, damit ich jederzeit weiss, wann die einzelnen Aufgaben zuletzt erledigt wurden.
+
+Anforderungen:
+
+- Waschmaschine, Geschirrspüler und Tumbler anzeigen.
+- Bestehendes Array aufgaben verwenden.
+- Datenmodell aus SPEC.md unverändert übernehmen.
+- Alle Aufgaben mit einer for...of-Schleife anzeigen.
+- Für jede Aufgabe den letzten Starttermin und den letzten Ausräumtermin anzeigen.
+- Bei fehlenden Datumsangaben «Noch nicht erfasst» anzeigen.
+- Bereits gespeicherte Daten und bestehende Funktionen erhalten.
+- Regeln aus AGENTS.md einhalten.
+- Nur index.html, script.js und style.css bearbeiten.
+Nenne die geplanten Änderungen und Funktionen. Ändere noch keine Dateien.
+Ergebnis:  Die drei Haushaltsaufgaben werden dynamisch mit Start- und Ausräumdatum dargestellt. Fehlende Aufgaben werden automatisch ergänzt.
+Korrektur: Den Plan vor der Umsetzung präzisiert, damit keine bestehenden Daten überschrieben, keine Datumswerte erfunden und keine Aufgaben doppelt angezeigt werden.
