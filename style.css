@@ -67,3 +67,107 @@ button {
 button:hover {
   background-color: #e6c000;
 }
+
+.kalender-uebersicht {
+  margin-top: 32px;
+}
+
+.kalender-legende,
+.kalender-wochentage,
+.kalender-tage,
+.kalender-ereignisse {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kalender-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.kalender-legende li {
+  padding-left: 12px;
+  border-left: 5px solid;
+}
+
+.kalender-legende-geschirrspueler,
+.kalender-ereignis--geschirrspueler {
+  border-color: #2878b5;
+}
+
+.kalender-legende-waschmaschine,
+.kalender-ereignis--waschmaschine {
+  border-color: #27834a;
+}
+
+.kalender-legende-tumbler,
+.kalender-ereignis--tumbler {
+  border-color: #a34a9b;
+}
+
+.kalender-monat {
+  margin-top: 20px;
+}
+
+.kalender-monat h3 {
+  text-transform: capitalize;
+}
+
+.kalender-wochentage,
+.kalender-tage {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.kalender-wochentage {
+  margin-bottom: 4px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.kalender-tage > * {
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+}
+
+.kalender-tage time {
+  display: block;
+  font-weight: bold;
+}
+
+.kalender-tag--heute {
+  background-color: #fff8cc;
+}
+
+.kalender-ereignisse {
+  margin-top: 4px;
+}
+
+.kalender-ereignisse li {
+  margin-top: 4px;
+  padding-left: 4px;
+  border-left: 3px solid;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  main {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .kalender-tage > * {
+    padding: 4px 2px;
+  }
+
+  .kalender-ereignisse li {
+    font-size: 0.65rem;
+  }
+}
