@@ -14,6 +14,7 @@ Jeden, der im Haushalt tätig ist.
 *Format: Als … möchte ich …, damit …*
 
 - Als Benutzer möchte ich alle Haushaltsaufgaben in einer Übersicht sehen, damit ich jederzeit weiss, wann die einzelnen Aufgaben zuletzt erledigt wurden.
+- Als Benutzer möchte ich für jede Haushaltsaufgabe den Start und das Ausräumen per Knopfdruck erfassen können, damit ich jederzeit den aktuellen Stand meiner Haushaltsaufgaben kenne.
 - Als Benutzer möchte ich das Ausräumen des Geschirrspülers verfolgen, damit ich weiss, ob ich ihn schon länger nicht mehr gestartet habe.
 - Als Benutzer möchte ich wissen, wann ich zuletzt Wäsche gewaschen habe, damit ich abschätzen kann, wie viele saubere T-Shirts ich habe.
 - Als Benutzer möchte ich verfolgen, wann mein Tumbler zuletzt meine Sportsocken getrocknet hat, damit ich meine Sporttasche wieder packen kann.
