@@ -1,14 +1,67 @@
-// script.js – das Verhalten der Seite
+// Alle Haushaltsaufgaben werden in diesem Array gespeichert.
+let aufgaben = ladeAufgaben();
 
-// Zustand (state): Wie oft wurde schon geklickt?
-let klicks = 0;
+const letzterWaschtermin = document.getElementById("letzter-waschtermin");
+const knopfWaescheGewaschen = document.getElementById("waesche-gewaschen");
 
-// Elemente aus index.html holen
-const knopf = document.getElementById("knopf");
-const ausgabe = document.getElementById("ausgabe");
+// Daten aus dem Browser-Speicher laden.
+function ladeAufgaben() {
+  const gespeicherteAufgaben = localStorage.getItem("aufgaben");
 
-// Wenn der Knopf geklickt wird: Zustand ändern und neu anzeigen
-knopf.addEventListener("click", function () {
-    klicks = klicks + 1;
-  ausgabe.textContent = "Sie haben " + klicks + " Mal geklickt.";
-});
+  if (gespeicherteAufgaben === null) {
+    return [];
+  }
+
+  try {
+    const aufgabenAusSpeicher = JSON.parse(gespeicherteAufgaben);
+    return Array.isArray(aufgabenAusSpeicher) ? aufgabenAusSpeicher : [];
+  } catch (fehler) {
+    return [];
+  }
+}
+
+// Den zuletzt gespeicherten Waschtermin anzeigen.
+function zeigeLetztenWaschtermin() {
+  const waschmaschine = aufgaben.find(function (aufgabe) {
+    return aufgabe.name === "Waschmaschine";
+  });
+
+  if (
+    waschmaschine &&
+    typeof waschmaschine.zuletztGestartet === "string" &&
+    waschmaschine.zuletztGestartet !== ""
+  ) {
+    letzterWaschtermin.textContent = waschmaschine.zuletztGestartet;
+  } else {
+    letzterWaschtermin.textContent = "Noch nicht erfasst";
+  }
+}
+
+// Das heutige Datum für die Waschmaschine speichern.
+function markiereWaescheAlsGewaschen() {
+  const heute = new Date();
+  const tag = String(heute.getDate()).padStart(2, "0");
+  const monat = String(heute.getMonth() + 1).padStart(2, "0");
+  const datumHeute = tag + "." + monat + "." + heute.getFullYear();
+
+  const waschmaschine = aufgaben.find(function (aufgabe) {
+    return aufgabe.name === "Waschmaschine";
+  });
+
+  if (waschmaschine) {
+    waschmaschine.zuletztGestartet = datumHeute;
+  } else {
+    aufgaben.push({
+      name: "Waschmaschine",
+      zuletztGestartet: datumHeute,
+      zuletztAusgeraeumt: "",
+      sauber: false
+    });
+  }
+
+  localStorage.setItem("aufgaben", JSON.stringify(aufgaben));
+  zeigeLetztenWaschtermin();
+}
+
+knopfWaescheGewaschen.addEventListener("click", markiereWaescheAlsGewaschen);
+zeigeLetztenWaschtermin();

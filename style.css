@@ -18,6 +18,12 @@ h1 {
   margin-top: 0;
 }
 
+.waschmaschine {
+  padding: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+}
+
 button {
   font-size: 1rem;
   padding: 8px 16px;

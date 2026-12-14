@@ -21,9 +21,38 @@ Korrektur: Was habe ich geprüft, geändert, verworfen?
 
 ---
 
-### #… · Tag 3
+### #1 · Tag 3
 Ziel:      Datenmodell prüfen
 Modus:     Ask
 Prompt:    Prüfe das Datenmodell in SPEC.md gegen meine User Stories …
 Ergebnis:  einige unklare Definitionen, unnötige Angaben
 Korrektur: angeschaut, nichts geändert
+
+### #2 · Tag 3
+Ziel:      Plan erstellen
+Modus:     Plan
+Prompt:    Plane (noch nicht umsetzen) die User Story:
+            «- Als Benutzer möchte ich wissen, wann ich zuletzt Wäsche gewaschen habe, damit ich abschätzen kann, wie viele saubere T-Shirts ich habe.».
+            Halte dich an AGENTS.md und an das Datenmodell in SPEC.md. Nenne Dateien, Funktionen und Daten. Frag nach, wenn etwas unklar ist.
+Ergebnis:  Plan für Umsetzung
+Korrektur: keine
+
+### #3 · Tag 3
+Ziel:      Plan erstellen
+Modus:     Plan
+Prompt:    Setze den Plan mit folgenden Anpassungen um:
+            Wenn noch kein Waschtermin erfasst wurde, zeige «Noch nicht erfasst» an. Erfinde kein Datum. Beschrifte den Button mit «Wäsche gewaschen».
+            Speichere das aktuelle Datum beim Klick dauerhaft in localStorage.
+            Halte dich an das Datenmodell in SPEC.md und die Regeln in AGENTS.md.
+            Ändere nur index.html, script.js und style.css. Ergänze keine weiteren Features.
+            Nenne anschliessend alle geänderten Dateien, erkläre die Änderungen und nenne mindestens drei Testfälle.
+Ergebnis:  Erste Funktion programmiert
+            Geänderte Dateien
+            [index.html](C:/Users/elias/OneDrive - FHNW/5. Semester/AI Coding/wf-ai-coding-Elias/index.html): Zeigt die Waschmaschine, „Noch nicht erfasst“ und den Button „Wäsche gewaschen“.
+            [script.js](C:/Users/elias/OneDrive - FHNW/5. Semester/AI Coding/wf-ai-coding-Elias/script.js): Speichert den letzten Waschtermin dauerhaft und verwendet dafür das Datenmodell aus [SPEC.md](C:/Users/elias/OneDrive - FHNW/5. Semester/AI Coding/wf-ai-coding-Elias/SPEC.md).
+            [style.css](C:/Users/elias/OneDrive - FHNW/5. Semester/AI Coding/wf-ai-coding-Elias/style.css): Gestaltet den Waschmaschinen-Bereich übersichtlich.
+            Testfälle zum selbst Prüfen
+            Ohne gespeicherten Termin sollte «Noch nicht erfasst» erscheinen.
+            Nach einem Klick auf «Wäsche gewaschen» sollte das heutige Datum im Format TT.MM.JJJJ angezeigt werden.
+            Nach dem Neuladen der Seite sollte das gespeicherte Datum weiterhin sichtbar sein.
+Korrektur: keine
