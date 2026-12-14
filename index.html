@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Projekt</title>
+  <title>Haushaltsaufgaben und Kalender</title>
   <link rel="stylesheet"
         href="style.css">
 </head>
@@ -13,6 +13,16 @@
     <section class="aufgaben-uebersicht">
       <h2>Übersicht</h2>
       <div id="aufgaben-liste"></div>
+    </section>
+    <section class="kalender-uebersicht">
+      <h2>Letzte Waschgänge</h2>
+      <p>Heute und die 30 vorherigen Tage</p>
+      <ul class="kalender-legende" aria-label="Farben der Haushaltsgeräte">
+        <li class="kalender-legende-geschirrspueler">Geschirrspüler</li>
+        <li class="kalender-legende-waschmaschine">Waschmaschine</li>
+        <li class="kalender-legende-tumbler">Tumbler</li>
+      </ul>
+      <div id="kalender" aria-live="polite"></div>
     </section>
   </main>
 
