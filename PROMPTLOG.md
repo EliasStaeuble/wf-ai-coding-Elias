@@ -118,3 +118,5 @@ Prompt:    Plane die folgende Erweiterung meines Aufgabentrackers, ohne sie bere
 Erstelle zuerst einen Plan und ändere noch keine Dateien.
 Ergebnis: Die Aufgabenübersicht wurde um die Anzeige der vergangenen Tage erweitert. Das bestehende Datenmodell und die Buttons bleiben erhalten.
 Korrektur: Den Plan präzisiert, damit Sommer- und Winterzeit berücksichtigt, ungültige Kalenderdaten erkannt und keine negativen Tagesangaben angezeigt werden. Berechnete Werte werden nicht gespeichert.
+
+Mein Agent heute: Geholfen hat er Beim Erstellen der Aufgabenübersicht, beim Programmieren der Buttons, bei der dauerhaften Speicherung der Daten und bei der Berechnung der vergangenen Tage. Wiederholende Aufgaben konnte der Agent effizient umsetzen.. Eingreifen musste ich Bei der Präzisierung des Plans, damit keine Datumswerte erfunden und keine bestehenden Daten überschrieben werden. Zudem musste ich auf doppelte Einträge, ungültige Datumswerte und die korrekte Berechnung der Kalendertage achten.. Für Tag 4 nehme ich mit: …
