@@ -62,6 +62,81 @@ function heutigesDatum() {
   return tag + "." + monat + "." + heute.getFullYear();
 }
 
+// Ein Datum des Formats TT.MM.JJJJ prüfen und als Kalendertag liefern.
+function datumPruefen(datum) {
+  if (typeof datum !== "string") {
+    return null;
+  }
+
+  const teile = datum.split(".");
+  if (teile.length !== 3) {
+    return null;
+  }
+
+  const tag = Number(teile[0]);
+  const monat = Number(teile[1]);
+  const jahr = Number(teile[2]);
+
+  if (
+    !Number.isInteger(tag) ||
+    !Number.isInteger(monat) ||
+    !Number.isInteger(jahr) ||
+    teile[0].length !== 2 ||
+    teile[1].length !== 2 ||
+    teile[2].length !== 4
+  ) {
+    return null;
+  }
+
+  const datumAlsZahl = Date.UTC(jahr, monat - 1, tag);
+  const geprueftesDatum = new Date(datumAlsZahl);
+
+  if (
+    geprueftesDatum.getUTCFullYear() !== jahr ||
+    geprueftesDatum.getUTCMonth() !== monat - 1 ||
+    geprueftesDatum.getUTCDate() !== tag
+  ) {
+    return null;
+  }
+
+  return datumAlsZahl;
+}
+
+// Eine verständliche Angabe für die vergangenen Kalendertage liefern.
+function zeigeVergangeneTage(datum) {
+  if (typeof datum !== "string" || datum === "") {
+    return "Noch nicht erfasst";
+  }
+
+  const datumAlsZahl = datumPruefen(datum);
+  if (datumAlsZahl === null) {
+    return "Ungültiges Datum";
+  }
+
+  const heute = new Date();
+  const heuteAlsZahl = Date.UTC(
+    heute.getFullYear(),
+    heute.getMonth(),
+    heute.getDate()
+  );
+
+  const tage = Math.round((heuteAlsZahl - datumAlsZahl) / 86400000);
+
+  if (tage < 0) {
+    return "Ungültiges Datum";
+  }
+
+  if (tage === 0) {
+    return "Heute";
+  }
+
+  if (tage === 1) {
+    return "Gestern";
+  }
+
+  return "Vor " + tage + " Tagen";
+}
+
 // Nur ein Datum einer bestimmten Haushaltsaufgabe aktualisieren.
 function aktualisiereTermin(name, feld) {
   if (feld !== "zuletztGestartet" && feld !== "zuletztAusgeraeumt") {
@@ -107,10 +182,18 @@ function zeigeAlleAufgaben() {
     const letzterStart = document.createElement("p");
     letzterStart.textContent =
       "Zuletzt gestartet: " + zeigeDatum(aufgabe.zuletztGestartet);
+    letzterStart.textContent =
+      letzterStart.textContent +
+      " – " +
+      zeigeVergangeneTage(aufgabe.zuletztGestartet);
 
     const letztesAusraeumen = document.createElement("p");
     letztesAusraeumen.textContent =
       "Zuletzt ausgeräumt: " + zeigeDatum(aufgabe.zuletztAusgeraeumt);
+    letztesAusraeumen.textContent =
+      letztesAusraeumen.textContent +
+      " – " +
+      zeigeVergangeneTage(aufgabe.zuletztAusgeraeumt);
 
     const buttonBereich = document.createElement("div");
     buttonBereich.className = "aufgaben-buttons";

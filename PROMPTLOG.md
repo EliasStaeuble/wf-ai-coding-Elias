@@ -98,3 +98,23 @@ Prompt:    Plane die folgende Erweiterung meines Aufgabentrackers, ohne sie bere
 Nenne die geplanten Änderungen, Funktionen und mögliche Fehlerquellen. Ändere noch keine Dateien.
 Ergebnis: Alle drei Haushaltsaufgaben besitzen eigene Buttons. Die gemeinsame Funktion aktualisiert das jeweilige Datum und erneuert die Übersicht.
 Korrektur: Den Plan präzisiert, damit nur das ausgewählte Datumsfeld geändert wird, keine doppelten Einträge entstehen und die Eigenschaft sauber unverändert bleibt.
+
+### #6 · Tag 3
+Ziel:      Vergangene Tage seit dem letzten Start und Ausräumen der Haushaltsgeräte anzeigen.
+Modus:     Agent (Plan → Umsetzen)
+Prompt:    Plane die folgende Erweiterung meines Aufgabentrackers, ohne sie bereits umzusetzen:
+
+- Zeige bei jeder Haushaltsaufgabe zusätzlich an, wie viele Tage seit dem letzten Start und Ausräumen vergangen sind.
+- Berechne die vergangenen Tage anhand des aktuellen Datums und der bereits gespeicherten Datumswerte.
+- Bei einem heutigen Termin soll «Heute» stehen.
+- Bei einem gestrigen Termin soll «Gestern» stehen.
+- Bei älteren Terminen soll beispielsweise «Vor 5 Tagen» stehen.
+- Bei fehlenden Datumswerten weiterhin «Noch nicht erfasst» anzeigen.
+- Ungültige Datumswerte abfangen.
+- Keine zusätzlichen Eigenschaften im Datenmodell speichern.
+- Bestehende Buttons, Funktionen und gespeicherte Daten erhalten.
+- Halte dich an SPEC.md und AGENTS.md.
+- Ändere nur index.html, script.js und style.css, sofern notwendig.
+Erstelle zuerst einen Plan und ändere noch keine Dateien.
+Ergebnis: Die Aufgabenübersicht wurde um die Anzeige der vergangenen Tage erweitert. Das bestehende Datenmodell und die Buttons bleiben erhalten.
+Korrektur: Den Plan präzisiert, damit Sommer- und Winterzeit berücksichtigt, ungültige Kalenderdaten erkannt und keine negativen Tagesangaben angezeigt werden. Berechnete Werte werden nicht gespeichert.
