@@ -1,4 +1,4 @@
-# Projektname
+# Haushaltsmanager
 
 > **SPEC.md – Ihr Projektsteckbrief.** Diese Datei beschreibt, *was* Ihre App können soll.
 > Sie wächst über alle vier Kurstage und ist Ihr wichtigster Kontext für die KI.
@@ -6,7 +6,7 @@
 
 ## Idee
 *Was macht die App – in einem Satz?*
-Die App soll dem Nutzer helfen, seinen AHushalt zu bewältigen und eine Übersicht über erldegite Aufgaben bieten.
+Die App soll dem Nutzer helfen, seinen Haushalt zu bewältigen und eine Übersicht über erldegite Aufgaben bieten.
 ## Für wen
 *Wer nutzt die App? In welcher Situation?*
 Jeden, der im Haushalt tätig ist.
