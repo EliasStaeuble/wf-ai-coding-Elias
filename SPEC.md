@@ -16,6 +16,7 @@ Jeden, der im Haushalt tätig ist.
 - Als Benutzer möchte ich alle Haushaltsaufgaben in einer Übersicht sehen, damit ich jederzeit weiss, wann die einzelnen Aufgaben zuletzt erledigt wurden.
 - Als Benutzer möchte ich für jede Haushaltsaufgabe den Start und das Ausräumen per Knopfdruck erfassen können, damit ich jederzeit den aktuellen Stand meiner Haushaltsaufgaben kenne.
 - Als Benutzer möchte ich sehen, wie viele Tage seit dem letzten Start und Ausräumen meiner Haushaltsgeräte vergangen sind, damit ich besser einschätzen kann, wann die nächste Erledigung notwendig ist.
+- Als Benutzer möchte ich die letzten 31 Tage der erfassten Starts und des Ausräumens im Kalender sehen, damit ich die Waschgänge aller drei Geräte zeitlich vergleichen kann.
 
 ## Datenmodell
 // Objekt: Aufgabentracker · Zweck: Zeiten und Aufgaben tracken
@@ -39,6 +40,9 @@ Jeden, der im Haushalt tätig ist.
         sauber: false
     }
 ]
+
+// Der Kalender leitet seine Einträge aus zuletztGestartet und zuletztAusgeraeumt ab.
+// Angezeigt werden nur Termine der letzten 31 Kalendertage; die Geräte sind farblich unterschieden.
 ## Datenkarte
 | Frage | Meine App |
 | --- | --- |

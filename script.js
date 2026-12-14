@@ -2,6 +2,7 @@
 let aufgaben = ladeAufgaben();
 
 const aufgabenListe = document.getElementById("aufgaben-liste");
+const kalender = document.getElementById("kalender");
 
 // Daten aus dem Browser-Speicher laden.
 function ladeAufgaben() {
@@ -217,6 +218,166 @@ function zeigeAlleAufgaben() {
     buttonBereich.appendChild(ausgeraeumtButton);
     aufgabenBereich.appendChild(buttonBereich);
     aufgabenListe.appendChild(aufgabenBereich);
+  }
+
+  zeigeKalender();
+}
+
+// Die letzten 31 Tage mit den erfassten Terminen anzeigen.
+function zeigeKalender() {
+  kalender.textContent = "";
+
+  const heute = new Date();
+  const heuteAlsZahl = Date.UTC(
+    heute.getFullYear(),
+    heute.getMonth(),
+    heute.getDate()
+  );
+  const ersterTagAlsZahl = heuteAlsZahl - 30 * 86400000;
+  const tage = [];
+  const tageNachDatum = new Map();
+
+  for (
+    let datumAlsZahl = ersterTagAlsZahl;
+    datumAlsZahl <= heuteAlsZahl;
+    datumAlsZahl += 86400000
+  ) {
+    const datum = new Date(datumAlsZahl);
+    const datumText = datum.toISOString().slice(0, 10);
+    const tag = {
+      datumAlsZahl: datumAlsZahl,
+      datumText: datumText,
+      ereignisse: []
+    };
+
+    tage.push(tag);
+    tageNachDatum.set(datumText, tag);
+  }
+
+  const kalenderFelder = [
+    { feld: "zuletztGestartet", bezeichnung: "Gestartet" },
+    { feld: "zuletztAusgeraeumt", bezeichnung: "Ausgeräumt" }
+  ];
+  const geraeteFarben = {
+    "Geschirrspüler": "geschirrspueler",
+    "Waschmaschine": "waschmaschine",
+    "Tumbler": "tumbler"
+  };
+
+  for (const aufgabe of aufgaben) {
+    const farbklasse = geraeteFarben[aufgabe.name];
+    if (!farbklasse) {
+      continue;
+    }
+
+    for (const kalenderFeld of kalenderFelder) {
+      const zeitpunkt = datumPruefen(aufgabe[kalenderFeld.feld]);
+      if (zeitpunkt === null) {
+        continue;
+      }
+
+      const datumText = new Date(zeitpunkt).toISOString().slice(0, 10);
+      const tag = tageNachDatum.get(datumText);
+      if (tag) {
+        tag.ereignisse.push({
+          name: aufgabe.name,
+          farbklasse: farbklasse,
+          bezeichnung: kalenderFeld.bezeichnung
+        });
+      }
+    }
+  }
+
+  const wochentage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  const tageNachMonat = new Map();
+
+  for (const tag of tage) {
+    const datum = new Date(tag.datumAlsZahl);
+    const monatsSchluessel =
+      datum.getUTCFullYear() + "-" + datum.getUTCMonth();
+
+    if (!tageNachMonat.has(monatsSchluessel)) {
+      tageNachMonat.set(monatsSchluessel, []);
+    }
+    tageNachMonat.get(monatsSchluessel).push(tag);
+  }
+
+  for (const monatstage of tageNachMonat.values()) {
+    const erstesDatum = new Date(monatstage[0].datumAlsZahl);
+    const monatsBereich = document.createElement("section");
+    monatsBereich.className = "kalender-monat";
+
+    const monatsUeberschrift = document.createElement("h3");
+    monatsUeberschrift.textContent = new Intl.DateTimeFormat("de-CH", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(erstesDatum);
+    monatsBereich.appendChild(monatsUeberschrift);
+
+    const wochentagsBereich = document.createElement("ol");
+    wochentagsBereich.className = "kalender-wochentage";
+    for (const wochentag of wochentage) {
+      const wochentagElement = document.createElement("li");
+      wochentagElement.textContent = wochentag;
+      wochentagsBereich.appendChild(wochentagElement);
+    }
+    monatsBereich.appendChild(wochentagsBereich);
+
+    const tageBereich = document.createElement("ol");
+    tageBereich.className = "kalender-tage";
+
+    const versatz = (erstesDatum.getUTCDay() + 6) % 7;
+    for (let position = 0; position < versatz; position += 1) {
+      const leererTag = document.createElement("li");
+      leererTag.setAttribute("aria-hidden", "true");
+      tageBereich.appendChild(leererTag);
+    }
+
+    for (const tag of monatstage) {
+      const datum = new Date(tag.datumAlsZahl);
+      const tagElement = document.createElement("li");
+      const datumElement = document.createElement("time");
+      const datumText = tag.datumText;
+
+      datumElement.dateTime = datumText;
+      datumElement.textContent = String(datum.getUTCDate());
+      tagElement.appendChild(datumElement);
+
+      const datumFuerAnzeige = new Intl.DateTimeFormat("de-CH", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(datum);
+      tagElement.setAttribute("aria-label", datumFuerAnzeige);
+
+      if (tag.datumAlsZahl === heuteAlsZahl) {
+        tagElement.classList.add("kalender-tag--heute");
+      }
+
+      if (tag.ereignisse.length > 0) {
+        const ereignisseBereich = document.createElement("ul");
+        ereignisseBereich.className = "kalender-ereignisse";
+
+        for (const ereignis of tag.ereignisse) {
+          const ereignisElement = document.createElement("li");
+          ereignisElement.className =
+            "kalender-ereignis--" + ereignis.farbklasse;
+          ereignisElement.textContent =
+            ereignis.name + ": " + ereignis.bezeichnung;
+          ereignisseBereich.appendChild(ereignisElement);
+        }
+
+        tagElement.appendChild(ereignisseBereich);
+      }
+
+      tageBereich.appendChild(tagElement);
+    }
+
+    monatsBereich.appendChild(tageBereich);
+    kalender.appendChild(monatsBereich);
   }
 }
 
