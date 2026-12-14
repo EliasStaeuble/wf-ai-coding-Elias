@@ -55,4 +55,6 @@ Ergebnis:  Erste Funktion programmiert
             Ohne gespeicherten Termin sollte «Noch nicht erfasst» erscheinen.
             Nach einem Klick auf «Wäsche gewaschen» sollte das heutige Datum im Format TT.MM.JJJJ angezeigt werden.
             Nach dem Neuladen der Seite sollte das gespeicherte Datum weiterhin sichtbar sein.
-Korrektur: keine
+Korrektur: Erfundenes Startdatum aus dem ursprünglichen Plan gestrichen, damit keine falschen Waschtermine angezeigt werden. Stattdessen erscheint «Noch nicht erfasst».
+
+
